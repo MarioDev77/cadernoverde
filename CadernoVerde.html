@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caderno Verde – Projeto Crisoverde</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --ink:       #0f1f07;
+  --paper:     #f3fbe8;
+  --leaf:      #3a8c1c;
+  --leaf-mid:  #5cb832;
+  --leaf-light:#b8f07a;
+  --leaf-pale: #dff5bc;
+  --accent:    #f7c325;
+  --danger:    #e84242;
+  --muted:     #6b8f54;
+  --white:     #ffffff;
+  --card-r:    16px;
+  --shadow:    0 4px 24px rgba(15,31,7,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--leaf);
+  color: var(--white);
+  padding: 56px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 80%, rgba(92,184,50,.35) 0%, transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(184,240,122,.25) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--leaf-light);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,.82);
+  max-width: 520px;
+  margin: 0 auto 28px;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.chip {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: .82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+  text-decoration: none;
+}
+.chip:hover { background: rgba(255,255,255,.28); border-color: rgba(255,255,255,.6); }
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ── NAV TABS ── */
+.tabs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 2px solid var(--leaf-pale);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+.tabs-inner {
+  display: flex;
+  gap: 0;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 14px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+  flex-shrink: 0;
+}
+.tab-btn:hover { color: var(--leaf); }
+.tab-btn.active { color: var(--leaf); border-bottom-color: var(--leaf); }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 52px 0 20px;
+  display: none;
+}
+.section.active { display: block; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.section-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--leaf);
+  line-height: 1.2;
+}
+.section-lead {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* ── CONTENT CARDS ── */
+.card {
+  background: var(--white);
+  border-radius: var(--card-r);
+  box-shadow: var(--shadow);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+.card-label {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.card p { font-size: .95rem; color: #3a5228; line-height: 1.7; }
+
+/* ── FACT BOX ── */
+.fact {
+  background: var(--leaf);
+  color: #fff;
+  border-radius: var(--card-r);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.fact-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+.fact-body {}
+.fact-label {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--leaf-light);
+  margin-bottom: 5px;
+}
+.fact h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.fact p  { font-size: .9rem; color: rgba(255,255,255,.87); line-height: 1.6; }
+
+/* ── HIGHLIGHT NUMBER ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--leaf-pale);
+  border-radius: var(--card-r);
+  padding: 20px 18px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--leaf);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-desc { font-size: .8rem; color: var(--muted); font-weight: 500; line-height: 1.4; }
+
+/* ── MINI CHALLENGE ── */
+.challenge {
+  border: 2px solid var(--accent);
+  border-radius: var(--card-r);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  background: #fffce8;
+}
+.challenge-label {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b08a00;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.challenge h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+.ch-options { display: flex; flex-direction: column; gap: 8px; }
+.ch-opt {
+  background: var(--white);
+  border: 2px solid #e8e0b0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+  color: var(--ink);
+}
+.ch-opt:hover:not(.locked) { border-color: var(--accent); background: #fff8d6; }
+.ch-opt.correct { background: var(--leaf-pale); border-color: var(--leaf); color: var(--leaf); }
+.ch-opt.wrong   { background: #ffe8e8; border-color: var(--danger); color: var(--danger); }
+.ch-opt.locked  { cursor: default; }
+.ch-feedback {
+  margin-top: 12px;
+  font-size: .88rem;
+  font-weight: 700;
+  display: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+.ch-feedback.ok   { display:block; background: var(--leaf-pale); color: var(--leaf); }
+.ch-feedback.fail { display:block; background: #ffe8e8; color: var(--danger); }
+
+/* ── LIST STYLE ── */
+.tip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.tip-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: .93rem;
+  color: #3a5228;
+}
+.tip-list li::before {
+  content: '✔';
+  color: var(--leaf-mid);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── ACCORDION ── */
+.accordion { margin-bottom: 20px; }
+.acc-item {
+  border: 1.5px solid var(--leaf-pale);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.acc-head {
+  width: 100%;
+  background: var(--white);
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: background .15s;
+}
+.acc-head:hover { background: var(--leaf-pale); }
+.acc-arrow { font-size: 1rem; transition: transform .25s; flex-shrink: 0; margin-left: 12px; }
+.acc-item.open .acc-arrow { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  padding: 14px 20px 18px;
+  font-size: .91rem;
+  color: #3a5228;
+  line-height: 1.7;
+  background: #f8fef2;
+  border-top: 1px solid var(--leaf-pale);
+}
+.acc-item.open .acc-body { display: block; }
+
+/* ── PROGRESS BADGE ── */
+.progress-bar-wrap {
+  background: var(--leaf-pale);
+  border-radius: 30px;
+  height: 10px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--leaf-mid), var(--leaf-light));
+  border-radius: 30px;
+  transition: width .6s ease;
+}
+.progress-label { font-size: .78rem; color: var(--muted); font-weight: 700; }
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: .82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--leaf-pale);
+  margin-top: 40px;
+}
+.footer strong { color: var(--leaf); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 560px) {
+  .hero { padding: 40px 16px 36px; }
+  .card, .fact, .challenge { padding: 18px; }
+  .tab-btn { padding: 12px 14px; font-size: .82rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Projeto Crisoverde</div>
+    <h1>Caderno<br><span>Verde</span> 🌿</h1>
+    <p class="hero-sub">Aprenda sobre sustentabilidade de forma rápida, prática e com curiosidades que vão te surpreender. Leia, teste e arrase no QuizzVerde!</p>
+    <div class="hero-chips">
+      <a class="chip" href="#" onclick="showTab('poluicao')">🏭 Poluição</a>
+      <a class="chip" href="#" onclick="showTab('praticas')">♻️ Práticas Sustentáveis</a>
+      <a class="chip" href="#" onclick="showTab('energia')">⚡ Energia</a>
+      <a class="chip" href="#" onclick="showTab('pilares')">🏛️ Pilares</a>
+      <a class="chip" href="#" onclick="showTab('clima')">🌡️ Clima</a>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('poluicao')"   id="tab-poluicao">🏭 Poluição</button>
+    <button class="tab-btn"        onclick="showTab('praticas')"   id="tab-praticas">♻️ Práticas</button>
+    <button class="tab-btn"        onclick="showTab('energia')"    id="tab-energia">⚡ Energia</button>
+    <button class="tab-btn"        onclick="showTab('pilares')"    id="tab-pilares">🏛️ Pilares</button>
+    <button class="tab-btn"        onclick="showTab('clima')"      id="tab-clima">🌡️ Clima</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SEÇÃO 1 – POLUIÇÃO AMBIENTAL
+════════════════════════════════════════ -->
+<div class="container">
+<section class="section active" id="sec-poluicao">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dff5bc;">🏭</div>
+    <div>
+      <div class="section-title">Poluição Ambiental</div>
+      <div class="section-lead">O que é, o que causa e por que nos afeta diretamente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">O básico</div>
+    <h3>O que é poluição ambiental?</h3>
+    <p>Poluição ambiental é a introdução de substâncias ou elementos prejudiciais no meio ambiente — ar, água ou solo — em quantidade ou intensidade suficiente para causar danos aos seres vivos e aos ecossistemas. Ela pode ser gerada por indústrias, veículos, descarte incorreto de lixo, agrotóxicos e muito mais.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">7M</div>
+      <div class="stat-desc">mortes por ano ligadas à poluição do ar, segundo a OMS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">80%</div>
+      <div class="stat-desc">dos resíduos que chegam ao oceano têm origem em terra firme</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1.000+</div>
+      <div class="stat-desc">anos leva um saco plástico para se decompor na natureza</div>
+    </div>
+  </div>
+
+  <div class="fact">
+    <div class="fact-icon">💡</div>
+    <div class="fact-body">
+      <div class="fact-label">Você sabia?</div>
+      <h4>A poluição destrói ecossistemas inteiros</h4>
+      <p>Quando substâncias tóxicas entram em rios ou solos, afetam a cadeia alimentar da base ao topo: primeiro os microorganismos, depois os peixes e plantas, e por fim os animais maiores — incluindo humanos. Um ecossistema destruído pode levar décadas ou séculos para se recuperar.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Tipos de poluição</div>
+    <h3>As principais formas de poluição</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🌫️ Poluição do Ar <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Causada pela queima de combustíveis fósseis, indústrias e incêndios. Libera CO₂, monóxido de carbono e partículas finas que danificam pulmões e contribuem para o aquecimento global.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">💧 Poluição da Água <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Esgoto sem tratamento, agrotóxicos e resíduos industriais contaminam rios, lagos e oceanos, eliminando vida aquática e tornando a água imprópria para consumo.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🌍 Poluição do Solo <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Descarte ilegal de lixo, vazamentos de produtos químicos e uso excessivo de pesticidas degradam o solo, tornando-o infértil e contaminando lençóis freáticos.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🔊 Poluição Sonora e Visual <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Muitas vezes esquecidas, afetam saúde mental, sono e até a fauna — animais migram ou morrem ao ter seus habitats perturbados por barulho excessivo ou construções desordenadas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI DESAFIO -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Qual dessas situações é um exemplo direto de impacto da poluição ambiental?</h3>
+    <div class="ch-options" id="ch1">
+      <button class="ch-opt" onclick="checkChallenge('ch1',0,0,'ch1-fb','✅ Exato! A destruição do ecossistema é o impacto ambiental direto. Desemprego e conflitos são problemas sociais e políticos, não ambientais.')">A. A destruição do ecossistema</button>
+      <button class="ch-opt" onclick="checkChallenge('ch1',1,0,'ch1-fb','❌ Desemprego estrutural é um problema econômico e social, não um impacto ambiental direto.')">B. O desemprego estrutural</button>
+      <button class="ch-opt" onclick="checkChallenge('ch1',2,0,'ch1-fb','❌ Corrupção e conflitos armados são questões políticas e sociais, sem relação direta com poluição ambiental.')">C. Corrupção e conflitos armados</button>
+      <button class="ch-opt" onclick="checkChallenge('ch1',3,0,'ch1-fb','❌ Intolerância religiosa é um problema social. A poluição afeta ecossistemas, não crenças.')">D. A intolerância religiosa</button>
+    </div>
+    <div class="ch-feedback" id="ch1-fb"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SEÇÃO 2 – PRÁTICAS SUSTENTÁVEIS & 5Rs
+════════════════════════════════════════ -->
+<section class="section" id="sec-praticas">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dff5bc;">♻️</div>
+    <div>
+      <div class="section-title">Práticas Sustentáveis & 5Rs</div>
+      <div class="section-lead">Pequenas mudanças de hábito que fazem diferença real.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Conceito</div>
+    <h3>O que é sustentabilidade na prática?</h3>
+    <p>Sustentabilidade não é só separar o lixo. É repensar cada escolha do cotidiano — o que você compra, como você descarta, quanto você consome. O objetivo é satisfazer as necessidades de hoje sem comprometer a capacidade das gerações futuras de satisfazerem as suas.</p>
+  </div>
+
+  <div class="fact">
+    <div class="fact-icon">🔄</div>
+    <div class="fact-body">
+      <div class="fact-label">Os 5Rs da Sustentabilidade</div>
+      <h4>Repensar → Recusar → Reduzir → Reutilizar → Reciclar</h4>
+      <p>Essa ordem é proposital! O mais eficiente é <strong>repensar</strong> se você realmente precisa de algo. Só depois de não conseguir evitar o consumo, você parte para as etapas seguintes — sendo a reciclagem a última opção, pois ainda gera gasto de energia.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Os 5Rs em detalhe</div>
+    <h3>Entenda cada R</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🧠 Repensar <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Questione seus hábitos de consumo. Você realmente precisa daquilo? Há uma alternativa mais sustentável? Ex: preferir produtos locais e sazonais, ou optar por serviços de aluguel em vez de compra.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🚫 Recusar <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Diga não a produtos desnecessários — sacolas plásticas, canudos descartáveis, embalagens excessivas. Recusar é mais poderoso que reciclar porque evita o problema na raiz.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">📉 Reduzir <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Consuma menos água, energia, papel e plástico. Banhos mais curtos, luzes apagadas, impressões evitadas. Para recursos essenciais como água e energia, <strong>reduzir é a prática mais sustentável</strong>.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🔁 Reutilizar <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Dê nova vida a objetos antes de descartá-los. Reutilizar sacolas de compra, potes de vidro como vasilhas, roupas doadas ou trocadas. Isso evita que itens ainda úteis virem lixo.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">♻️ Reciclar <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">O último recurso. Separar corretamente papel, plástico, vidro e metal para que possam ser transformados em novos produtos. Lembre: só recicle o que não pode mais ser reusado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Dicas práticas</div>
+    <h3>O que você pode fazer hoje</h3>
+    <ul class="tip-list">
+      <li>Carregue uma sacola reutilizável sempre que sair</li>
+      <li>Prefira garrafa de água reutilizável a garrafinhas plásticas</li>
+      <li>Separe o lixo reciclável do orgânico em casa</li>
+      <li>Evite imprimir documentos — use o formato digital</li>
+      <li>Compre em quantidade e evite embalagens individuais</li>
+      <li>Doe ou venda o que não usa mais em vez de jogar fora</li>
+    </ul>
+  </div>
+
+  <!-- MINI DESAFIO 2 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Para água e energia, qual dos 5Rs é o mais sustentável?</h3>
+    <div class="ch-options" id="ch2">
+      <button class="ch-opt" onclick="checkChallenge('ch2',0,2,'ch2-fb','❌ Reciclar não se aplica diretamente à água e energia do cotidiano.')">A. Reciclar</button>
+      <button class="ch-opt" onclick="checkChallenge('ch2',1,2,'ch2-fb','❌ Recusar funciona para produtos, mas o mais eficaz para recursos essenciais é reduzir o consumo diário.')">B. Recusar</button>
+      <button class="ch-opt" onclick="checkChallenge('ch2',2,2,'ch2-fb','✅ Correto! Reduzir é o R mais eficaz para recursos como água e energia — menos consumo significa menor impacto direto.')">C. Reduzir</button>
+      <button class="ch-opt" onclick="checkChallenge('ch2',3,2,'ch2-fb','❌ Reutilizar é ótimo para objetos, mas para água e energia o ideal é consumir menos.')">D. Reutilizar</button>
+    </div>
+    <div class="ch-feedback" id="ch2-fb"></div>
+  </div>
+
+  <!-- MINI DESAFIO 3 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Nos 5Rs, quais são os dois que completam: Repensar, Recusar, Reduzir, ___ e ___?</h3>
+    <div class="ch-options" id="ch3">
+      <button class="ch-opt" onclick="checkChallenge('ch3',0,2,'ch3-fb','❌ "Retratar" não faz parte dos 5Rs da sustentabilidade.')">A. Retratar e Reutilizar</button>
+      <button class="ch-opt" onclick="checkChallenge('ch3',1,2,'ch3-fb','❌ "Receber" não existe nos 5Rs. Cuidado com alternativas que parecem certas!')">B. Receber e Reciclar</button>
+      <button class="ch-opt" onclick="checkChallenge('ch3',2,2,'ch3-fb','✅ Isso mesmo! Os 5Rs são: Repensar, Recusar, Reduzir, Reutilizar e Reciclar — nessa ordem de prioridade.')">C. Reutilizar e Reciclar</button>
+      <button class="ch-opt" onclick="checkChallenge('ch3',3,2,'ch3-fb','❌ "Renovar" não integra os 5Rs originais da sustentabilidade.')">D. Renovar e Reciclar</button>
+    </div>
+    <div class="ch-feedback" id="ch3-fb"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SEÇÃO 3 – ENERGIA
+════════════════════════════════════════ -->
+<section class="section" id="sec-energia">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dff5bc;">⚡</div>
+    <div>
+      <div class="section-title">Fontes de Energia</div>
+      <div class="section-lead">Por que o tipo de energia que usamos importa tanto.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">O básico</div>
+    <h3>Energias limpas x Energias poluentes</h3>
+    <p>Toda fonte de energia tem um impacto ambiental, mas eles variam enormemente. Fontes renováveis como solar, eólica e hidrelétrica emitem muito menos gases poluentes do que os combustíveis fósseis — carvão, petróleo e gás natural — que ainda dominam a matriz energética mundial.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">89%</div>
+      <div class="stat-desc">das emissões globais de CO₂ vêm da queima de combustíveis fósseis</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">#1</div>
+      <div class="stat-desc">Carvão mineral é a fonte de energia mais poluente do planeta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">29%</div>
+      <div class="stat-desc">da eletricidade mundial já vem de fontes renováveis (e cresce todo ano)</div>
+    </div>
+  </div>
+
+  <div class="fact">
+    <div class="fact-icon">⛏️</div>
+    <div class="fact-body">
+      <div class="fact-label">Você sabia?</div>
+      <h4>Carvão mineral: o vilão número 1 do clima</h4>
+      <p>O carvão mineral emite cerca de <strong>duas vezes mais CO₂ por unidade de energia</strong> do que o gás natural, e muito mais do que qualquer fonte renovável. Além do CO₂, libera dióxido de enxofre e partículas finas que causam chuva ácida e doenças respiratórias.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Comparativo</div>
+    <h3>Do mais ao menos poluente</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">⛏️ Carvão Mineral — Nível crítico <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">A mais poluente de todas. Além de emitir grande quantidade de CO₂, libera mercúrio, enxofre e material particulado. Responsável por 40% das emissões de CO₂ do setor elétrico mundial.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🛢️ Petróleo e Derivados — Nível alto <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Muito usado em transporte. Emite CO₂, monóxido de carbono e outros poluentes. Derramamentos de óleo também devastam ecossistemas marinhos.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🪵 Carvão Vegetal/Lenha — Nível moderado-alto <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Quando vem de fontes não manejadas, contribui para desmatamento e emite CO₂ e fumaça tóxica. Usado de forma sustentável pode ser neutro em carbono, mas na prática raramente é.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">☢️ Energia Nuclear — Nível baixo em CO₂, mas com riscos <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Não emite CO₂ durante a operação, mas gera resíduos radioativos de difícil descarte e carrega riscos de acidentes graves. Não é renovável e não é considerada "limpa" pelos padrões ambientais.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">☀️ Solar, 💨 Eólica, 💧 Hidrelétrica — Nível baixo <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Emitem muito pouco ou nada durante a operação. São renováveis e cada vez mais baratas. A hidrelétrica pode afetar ecossistemas locais com a construção de represas, mas ainda assim é muito menos poluente que combustíveis fósseis.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Ação coletiva vs individual</div>
+    <h3>Uso de transporte coletivo reduz emissões?</h3>
+    <p>Sim, muito! Um ônibus que transporta 40 pessoas emite por passageiro uma fração do que um carro individual emitiria. Usar transporte público, bicicleta ou ir a pé são as ações individuais com maior impacto na redução de gases poluentes no cotidiano.</p>
+  </div>
+
+  <!-- MINI DESAFIO 4 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Qual é a fonte de energia mais poluente?</h3>
+    <div class="ch-options" id="ch4">
+      <button class="ch-opt" onclick="checkChallenge('ch4',0,2,'ch4-fb','❌ Petróleo é muito poluente, mas não é o campeão de emissões.')">A. Petróleo e Derivados</button>
+      <button class="ch-opt" onclick="checkChallenge('ch4',1,2,'ch4-fb','❌ Carvão vegetal pode ser prejudicial, especialmente pelo desmatamento, mas não é o mais poluente.')">B. Carvão Vegetal / Lenha</button>
+      <button class="ch-opt" onclick="checkChallenge('ch4',2,2,'ch4-fb','✅ Carvão mineral é a fonte de energia mais poluente do mundo, responsável por 40% das emissões de CO₂ do setor elétrico global.')">C. Carvão Mineral</button>
+      <button class="ch-opt" onclick="checkChallenge('ch4',3,2,'ch4-fb','❌ Energia nuclear gera resíduos radioativos, mas em termos de CO₂ emite muito menos que os combustíveis fósseis.')">D. Energia Nuclear</button>
+    </div>
+    <div class="ch-feedback" id="ch4-fb"></div>
+  </div>
+
+  <!-- MINI DESAFIO 5 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Qual prática do dia a dia reduz a emissão de gases poluentes?</h3>
+    <div class="ch-options" id="ch5">
+      <button class="ch-opt" onclick="checkChallenge('ch5',0,1,'ch5-fb','❌ Motos individuais ainda emitem poluentes e não reduzem o impacto total.')">A. Andar mais de moto</button>
+      <button class="ch-opt" onclick="checkChallenge('ch5',1,1,'ch5-fb','✅ Correto! O transporte coletivo divide as emissões entre muitos passageiros, reduzindo muito o impacto por pessoa.')">B. Usar Transporte Coletivo</button>
+      <button class="ch-opt" onclick="checkChallenge('ch5',2,1,'ch5-fb','❌ Queimar lixo libera gases tóxicos e CO₂ — é uma das práticas mais poluentes possíveis.')">C. Queimar Lixo</button>
+      <button class="ch-opt" onclick="checkChallenge('ch5',3,1,'ch5-fb','❌ Combustíveis fósseis são a principal causa do aquecimento global — o oposto de sustentável.')">D. Uso de combustíveis fósseis</button>
+    </div>
+    <div class="ch-feedback" id="ch5-fb"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SEÇÃO 4 – PILARES DA SUSTENTABILIDADE
+════════════════════════════════════════ -->
+<section class="section" id="sec-pilares">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dff5bc;">🏛️</div>
+    <div>
+      <div class="section-title">Pilares da Sustentabilidade</div>
+      <div class="section-lead">Sustentabilidade vai muito além do meio ambiente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Conceito</div>
+    <h3>O que são os pilares da sustentabilidade?</h3>
+    <p>A sustentabilidade verdadeira se apoia em três pilares que precisam funcionar juntos. Não basta preservar a natureza se as pessoas vivem em miséria, nem adianta crescer economicamente se o planeta é destruído no processo. Os três pilares se sustentam mutuamente.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card" style="background:#dff5bc;">
+      <div class="stat-num" style="font-size:2.5rem;">🌿</div>
+      <div class="stat-desc" style="font-weight:700;font-size:.9rem;color:var(--leaf);">Pilar Ambiental</div>
+      <div class="stat-desc">Preservar ecossistemas e usar recursos naturais de forma racional</div>
+    </div>
+    <div class="stat-card" style="background:#e8f4ff;">
+      <div class="stat-num" style="font-size:2.5rem;">🤝</div>
+      <div class="stat-desc" style="font-weight:700;font-size:.9rem;color:#1a6090;">Pilar Social</div>
+      <div class="stat-desc">Qualidade de vida, equidade e bem-estar para todas as pessoas</div>
+    </div>
+    <div class="stat-card" style="background:#fff8e1;">
+      <div class="stat-num" style="font-size:2.5rem;">💼</div>
+      <div class="stat-desc" style="font-weight:700;font-size:.9rem;color:#8a6500;">Pilar Econômico</div>
+      <div class="stat-desc">Negócios viáveis que gerem valor sem destruir o planeta ou a sociedade</div>
+    </div>
+  </div>
+
+  <div class="fact">
+    <div class="fact-icon">⚠️</div>
+    <div class="fact-body">
+      <div class="fact-label">Atenção à pegadinha!</div>
+      <h4>"Judicial" NÃO é um pilar da sustentabilidade</h4>
+      <p>Cumprir leis é importante, mas não é um dos três pilares. Os pilares reconhecidos internacionalmente são <strong>Ambiental, Social e Econômico</strong> — o chamado "Triple Bottom Line" ou "Tripé da Sustentabilidade". Leis ambientais são ferramentas para atingir esses pilares, não um pilar em si.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Aprofundando</div>
+    <h3>Como os pilares se conectam?</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🌿 Pilar Ambiental <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Foca em preservar a biodiversidade, controlar emissões de poluentes, proteger florestas e corpos d'água, e garantir que os recursos naturais sejam usados de forma que possam se renovar.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">🤝 Pilar Social <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Garante acesso igualitário à educação, saúde, trabalho digno e participação nas decisões. Uma sociedade sustentável é aquela em que ninguém fica para trás — nem hoje, nem no futuro.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">💼 Pilar Econômico <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Incentiva modelos de negócio que gerem riqueza e emprego sem esgotar recursos naturais. Inclui a economia circular, o ESG empresarial e o investimento em tecnologias verdes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI DESAFIO 6 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Qual das alternativas NÃO é um pilar da sustentabilidade?</h3>
+    <div class="ch-options" id="ch6">
+      <button class="ch-opt" onclick="checkChallenge('ch6',0,2,'ch6-fb','❌ Este sim é um pilar! O Ambiental é o mais conhecido dos três.')">A. Ambiental: preservação e uso racional dos recursos</button>
+      <button class="ch-opt" onclick="checkChallenge('ch6',1,2,'ch6-fb','❌ O Social também é um pilar legítimo da sustentabilidade.')">B. Social: qualidade de vida e equidade</button>
+      <button class="ch-opt" onclick="checkChallenge('ch6',2,2,'ch6-fb','✅ Certo! "Judicial" não é um dos três pilares. Os pilares são Ambiental, Social e Econômico.')">C. Judicial: cumprir leis e direitos</button>
+      <button class="ch-opt" onclick="checkChallenge('ch6',3,2,'ch6-fb','❌ O Econômico também é um pilar! Sustentabilidade inclui viabilidade financeira responsável.')">D. Econômico: negócios viáveis e sustentáveis</button>
+    </div>
+    <div class="ch-feedback" id="ch6-fb"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SEÇÃO 5 – CLIMA & AQUECIMENTO GLOBAL
+════════════════════════════════════════ -->
+<section class="section" id="sec-clima">
+  <div class="section-header">
+    <div class="section-icon" style="background:#dff5bc;">🌡️</div>
+    <div>
+      <div class="section-title">Clima & Aquecimento Global</div>
+      <div class="section-lead">Entenda o maior desafio ambiental do século XXI.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">O básico</div>
+    <h3>O que é o aquecimento global?</h3>
+    <p>O aquecimento global é o aumento progressivo da temperatura média do planeta causado principalmente pelo acúmulo de <strong>gases do efeito estufa</strong> na atmosfera — especialmente CO₂, metano e óxido nitroso. Esses gases formam uma camada que retém o calor solar, como um cobertor ao redor da Terra.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-num">+1,2°C</div>
+      <div class="stat-desc">temperatura média global já aumentou desde a era pré-industrial</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">420 ppm</div>
+      <div class="stat-desc">concentração de CO₂ na atmosfera — a mais alta em 3 milhões de anos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1,5°C</div>
+      <div class="stat-desc">limite crítico do Acordo de Paris para evitar impactos irreversíveis</div>
+    </div>
+  </div>
+
+  <div class="fact">
+    <div class="fact-icon">🧊</div>
+    <div class="fact-body">
+      <div class="fact-label">Você sabia?</div>
+      <h4>O aquecimento não é causado só por fatores naturais</h4>
+      <p>Erupções vulcânicas e variações solares existem, mas são responsáveis por uma fração ínfima do aquecimento atual. O consenso científico de 97% dos climatologistas aponta que a causa dominante são as atividades humanas — queima de combustíveis fósseis, desmatamento e pecuária intensiva.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Consequências</div>
+    <h3>O que o aquecimento já está causando?</h3>
+    <ul class="tip-list">
+      <li>Derretimento das calotas polares e aumento do nível do mar</li>
+      <li>Eventos climáticos extremos mais frequentes (secas, enchentes, furacões)</li>
+      <li>Extinção acelerada de espécies animais e vegetais</li>
+      <li>Insegurança alimentar e hídrica em regiões vulneráveis</li>
+      <li>Ondas de calor mais intensas e prolongadas</li>
+      <li>Acidificação dos oceanos, prejudicando recifes de coral</li>
+    </ul>
+  </div>
+
+  <div class="fact" style="background: #2d6b10;">
+    <div class="fact-icon">🌍</div>
+    <div class="fact-body">
+      <div class="fact-label">O grande desafio do séc. XXI</div>
+      <h4>Crescer sem destruir</h4>
+      <p>O principal desafio do desenvolvimento sustentável no século XXI é <strong>conciliar o crescimento econômico com a preservação dos recursos naturais</strong>. Países precisam se desenvolver — mas há caminhos que não sacrificam o planeta. Esse equilíbrio é o coração da agenda climática global.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Desmistificando</div>
+    <h3>Confusões comuns sobre o clima</h3>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">"O buraco na camada de ozônio causa o aquecimento global?" <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Não diretamente. O buraco na camada de ozônio aumenta a radiação UV que chega à Terra, mas o mecanismo do aquecimento global é diferente: é o acúmulo de gases estufa que retém calor — não UV.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">"É só o sol que está esquentando mais?" <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Não. Os cientistas mediram a atividade solar com precisão e ela não explica o aumento de temperatura observado. A principal causa é o CO₂ e outros gases emitidos por atividades humanas.</div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" onclick="toggleAcc(this)">"Invernos frios provam que o aquecimento não existe?" <span class="acc-arrow">▼</span></button>
+        <div class="acc-body">Não. Aquecimento global é sobre a média global de temperatura ao longo do tempo — não sobre o clima local de um dia ou estação. Invernos ainda existem; o que muda é a tendência de longo prazo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI DESAFIO 7 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>O que realmente é o aquecimento global?</h3>
+    <div class="ch-options" id="ch7">
+      <button class="ch-opt" onclick="checkChallenge('ch7',0,1,'ch7-fb','❌ Fatores naturais contribuem minimamente. A causa dominante são as atividades humanas.')">A. É causado apenas por fatores naturais, como erupções vulcânicas</button>
+      <button class="ch-opt" onclick="checkChallenge('ch7',1,1,'ch7-fb','✅ Exato! O aquecimento global resulta do acúmulo de gases de efeito estufa na atmosfera, principalmente pelo uso de combustíveis fósseis.')">B. Resulta do aumento de gases do efeito estufa na atmosfera</button>
+      <button class="ch-opt" onclick="checkChallenge('ch7',2,1,'ch7-fb','❌ A camada de ozônio é um problema separado. Ela filtra raios UV, mas sua redução não causa diretamente o aquecimento global.')">C. Ocorre devido à diminuição da camada de ozônio</button>
+      <button class="ch-opt" onclick="checkChallenge('ch7',3,1,'ch7-fb','❌ O aumento da radiação solar não explica o aquecimento observado — os cientistas mediram e descartaram essa causa.')">D. É provocado exclusivamente pelo aumento da radiação solar</button>
+    </div>
+    <div class="ch-feedback" id="ch7-fb"></div>
+  </div>
+
+  <!-- MINI DESAFIO 8 -->
+  <div class="challenge">
+    <div class="challenge-label">⚡ Mini-desafio</div>
+    <h3>Qual é o principal desafio do séc. XXI para o desenvolvimento sustentável?</h3>
+    <div class="ch-options" id="ch8">
+      <button class="ch-opt" onclick="checkChallenge('ch8',0,0,'ch8-fb','✅ Correto! O grande desafio é exatamente esse: crescer economicamente sem destruir os recursos naturais que a vida depende.')">A. Conciliar crescimento econômico com preservação dos recursos naturais</button>
+      <button class="ch-opt" onclick="checkChallenge('ch8',1,0,'ch8-fb','❌ Substituir totalmente é um objetivo, mas o desafio maior é conciliar desenvolvimento com preservação — não é tudo ou nada.')">B. Substituir totalmente a energia dos combustíveis fósseis</button>
+      <button class="ch-opt" onclick="checkChallenge('ch8',2,0,'ch8-fb','❌ Diminuir emissões é parte da solução, mas o desafio central é mais amplo: equilibrar economia e meio ambiente.')">C. Apenas diminuir a quantidade de gases poluentes</button>
+      <button class="ch-opt" onclick="checkChallenge('ch8',3,0,'ch8-fb','❌ Desenvolver sem considerar impactos ambientais é exatamente o problema atual — não a solução.')">D. Desenvolver economicamente sem considerar impactos ambientais</button>
+    </div>
+    <div class="ch-feedback" id="ch8-fb"></div>
+  </div>
+
+</section>
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer container">
+  <p>Caderno Verde · <strong>Projeto Crisoverde</strong> · Aprenda e compartilhe 🌿</p>
+  <p style="margin-top:6px">Após estudar, volte e teste seus conhecimentos no <strong>QuizzVerde</strong>!</p>
+</div>
+
+<script>
+// ── TABS ──
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+  window.scrollTo({ top: document.querySelector('.tabs-bar').offsetTop - 2, behavior: 'smooth' });
+}
+
+// ── ACCORDION ──
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  item.classList.toggle('open');
+}
+
+// ── CHALLENGES ──
+function checkChallenge(groupId, clickedIdx, correctIdx, fbId, msg) {
+  const group = document.getElementById(groupId);
+  const opts  = group.querySelectorAll('.ch-opt');
+  opts.forEach((o, i) => {
+    o.classList.add('locked');
+    o.disabled = true;
+    if (i === correctIdx) o.classList.add('correct');
+    if (i === clickedIdx && clickedIdx !== correctIdx) o.classList.add('wrong');
+  });
+  const fb = document.getElementById(fbId);
+  fb.textContent = msg;
+  fb.className = 'ch-feedback ' + (clickedIdx === correctIdx ? 'ok' : 'fail');
+}
+</script>
+</body>
+</html>
